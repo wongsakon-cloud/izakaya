@@ -21,6 +21,11 @@
     </style>
 </head>
 <body>
-    <iframe title="ซุเช้า ซุแลง Izakaya POS" src="https://script.google.com/macros/s/AKfycbwnUJ4r8VJ_0TC2u4L_RI1w4J_neC-L--P2Tou0sLs691vbgK-D80Qzexmde9ocHRI-yw/exec"></iframe>
+    <iframe title="ซุเช้า ซุแลง Izakaya POS" id="app"></iframe>
+    <script>
+        // ส่งรหัส QR (?k=...) ต่อให้แอป
+        var k = new URLSearchParams(location.search).get('k');
+        document.getElementById('app').src = 'https://script.google.com/macros/s/AKfycbwnUJ4r8VJ_0TC2u4L_RI1w4J_neC-L--P2Tou0sLs691vbgK-D80Qzexmde9ocHRI-yw/exec' + (k ? '?k=' + encodeURIComponent(k) : '');
+    </script>
 </body>
 </html>
